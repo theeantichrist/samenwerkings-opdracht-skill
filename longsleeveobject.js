@@ -1,15 +1,49 @@
-const longsleeves = [
-  { naam: "What if this all works out", maat: "S", kleur: "chocolate sunfaded" },
-  { naam: "Societe Equalite", maat: "M", kleur: "black" },
-  { naam: "You're so bored", maat: "L", kleur: "phantom black" },
-  { naam: "NEED MONEY FOR DVN", maat: "S", kleur: "black" },
-  { naam: "Numbers don't", maat: "M", kleur: "grey sunfaded" }
-];
+class Longsleeve {
+  #naam;
+  #maat;
+  #kleur;
 
-for (const longsleeve of longsleeves) {
-  console.log("Kledingstuk:");
+  constructor(naam, maat, kleur) {
+    this.#naam = naam;
+    this.#maat = maat;
+    this.#kleur = kleur;
+  }
 
-  for (const [sleutel, waarde] of Object.entries(longsleeve)) {
-    console.log(`${sleutel}: ${waarde}`);
+  getProperties() {
+    return {
+      naam: this.#naam,
+      maat: this.#maat,
+      kleur: this.#kleur
+    };
+  }
+
+  pasAan() {
+    const volgendeMaat = { S: "M", M: "L", L: "S" };
+    this.#maat = volgendeMaat[this.#maat];
+    this.#kleur += " (aangepast)";
   }
 }
+
+const longsleeves = [
+  new Longsleeve("What if this all works out", "S", "chocolate sunfaded"),
+  new Longsleeve("Societe Equalite", "M", "black"),
+  new Longsleeve("You're so bored", "L", "phantom black"),
+  new Longsleeve("NEED MONEY FOR DVN", "S", "black"),
+  new Longsleeve("Numbers don't", "M", "grey sunfaded")
+];
+
+function toonOverzicht() {
+  for (const longsleeve of longsleeves) {
+    console.log("Kledingstuk:", longsleeve.getProperties());
+  }
+}
+
+console.log("Overzicht voor aanpassing:");
+toonOverzicht();
+
+for (const longsleeve of longsleeves) {
+  longsleeve.pasAan();
+}
+
+console.log("Overzicht na aanpassing:");
+toonOverzicht();
